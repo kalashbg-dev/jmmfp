@@ -1,0 +1,334 @@
+/*
+ * Snippet Name: 04 - Estilos Globales (CSS)
+ * Description: Variables de color y estilos para componentes FJP.
+ * Author: FJP Tech
+ * Version: 1.0
+ */
+
+:root {
+    /* Paleta de Colores FJP */
+    --fjp-primary: #F2385A;       /* Vibrant Pink/Red */
+    --fjp-secondary: #D95F76;     /* Muted Rose */
+    --fjp-accent: #5BD9D9;        /* Bright Teal */
+    --fjp-success: #56BF66;       /* Green */
+    --fjp-text: #333333;          /* Dark Charcoal */
+    --fjp-bg: #F2F2F2;            /* Light Gray */
+    --fjp-white: #FFFFFF;         /* Pure White */
+
+    /* Variables de UI */
+    --fjp-radius: 12px;
+    --fjp-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --fjp-shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+    --fjp-transition: all 0.3s ease;
+}
+
+/* --- Utilidades --- */
+.fjp-section-padding {
+    padding: 80px 0;
+}
+@media (max-width: 768px) {
+    .fjp-section-padding { padding: 50px 0; }
+}
+.fjp-text-center { text-align: center; }
+.fjp-text-white { color: var(--fjp-white); }
+.fjp-text-primary { color: var(--fjp-primary); }
+
+/* --- Botones --- */
+.fjp-button {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--fjp-transition);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.fjp-button-primary {
+    background-color: var(--fjp-primary);
+    color: var(--fjp-white);
+}
+.fjp-button-primary:hover {
+    background-color: #d12a4a;
+    color: var(--fjp-white);
+    transform: translateY(-2px);
+}
+.fjp-button-secondary {
+    background-color: var(--fjp-accent);
+    color: var(--fjp-text);
+}
+.fjp-button-secondary:hover {
+    background-color: #4acaca;
+    color: var(--fjp-text);
+    transform: translateY(-2px);
+}
+
+/* --- Tarjetas (Cards) --- */
+.fjp-card {
+    background: var(--fjp-white);
+    border-radius: var(--fjp-radius);
+    box-shadow: var(--fjp-shadow);
+    overflow: hidden;
+    transition: var(--fjp-transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.fjp-card:hover {
+    box-shadow: var(--fjp-shadow-hover);
+    transform: translateY(-5px);
+}
+
+/* --- Noticias Grid --- */
+.fjp-news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.fjp-news-card .fjp-card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.fjp-news-card .fjp-card-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.fjp-meta-date {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 10px;
+    display: block;
+}
+.fjp-news-card h3 {
+    margin: 0 0 15px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+.fjp-news-card h3 a {
+    color: var(--fjp-text);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.fjp-news-card h3 a:hover {
+    color: var(--fjp-primary);
+}
+.fjp-news-card p {
+    color: #666;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+.fjp-read-more {
+    color: var(--fjp-primary);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: auto;
+}
+
+/* --- Testimonios --- */
+.fjp-testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.fjp-testimonial-card {
+    background: var(--fjp-white);
+    padding: 40px 30px;
+    border-radius: var(--fjp-radius);
+    box-shadow: var(--fjp-shadow);
+    text-align: center;
+    position: relative;
+    border-top: 5px solid var(--fjp-primary);
+}
+.fjp-testimonial-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: -80px auto 20px; /* Pull up */
+    border: 4px solid var(--fjp-white);
+    background: #eee;
+}
+.fjp-quote-icon {
+    font-size: 40px;
+    color: var(--fjp-secondary);
+    opacity: 0.2;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+.fjp-testimonial-text {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+.fjp-testimonial-author {
+    margin: 0;
+    font-weight: 700;
+    color: var(--fjp-text);
+}
+.fjp-testimonial-role {
+    font-size: 0.9rem;
+    color: var(--fjp-secondary);
+}
+
+/* --- Alianzas --- */
+.fjp-alliances-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+.fjp-alliance-item img {
+    max-height: 60px; /* Uniform height */
+    width: auto;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: var(--fjp-transition);
+}
+.fjp-alliance-item:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* --- Contadores --- */
+.fjp-counter-item {
+    text-align: center;
+    padding: 20px;
+}
+.fjp-counter-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--fjp-primary);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+.fjp-counter-symbol {
+    font-size: 2rem;
+    color: var(--fjp-accent);
+    position: absolute;
+    margin-top: -3.5rem;
+    margin-left: 5px;
+    display: inline-block;
+}
+/* Ajuste de símbolo para que quede bien */
+.fjp-counter-item { position: relative; }
+.fjp-counter-symbol { position: static; margin: 0; display: inline; }
+
+.fjp-counter-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--fjp-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Formularios --- */
+.fjp-form {
+    background: var(--fjp-white);
+    padding: 40px;
+    border-radius: var(--fjp-radius);
+    box-shadow: var(--fjp-shadow);
+}
+.fjp-form-group {
+    margin-bottom: 20px;
+}
+.fjp-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+@media (max-width: 600px) {
+    .fjp-form-row { grid-template-columns: 1fr; }
+}
+.fjp-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--fjp-text);
+}
+.fjp-form input[type="text"],
+.fjp-form input[type="email"],
+.fjp-form input[type="tel"],
+.fjp-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    box-sizing: border-box; /* Important for width 100% */
+}
+.fjp-form input:focus,
+.fjp-form textarea:focus {
+    border-color: var(--fjp-accent);
+    outline: none;
+}
+.fjp-alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.fjp-alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* --- Footer Estilo Moderno --- */
+/* Estas clases se aplicarán al footer de Astra si se configura correctamente */
+.site-footer {
+    background-color: #222; /* Fondo oscuro base */
+    color: #aaa;
+}
+.site-footer a {
+    color: #ccc;
+    transition: color 0.3s;
+}
+.site-footer a:hover {
+    color: var(--fjp-accent);
+}
+.site-footer h1, .site-footer h2, .site-footer h3, .site-footer h4, .site-footer h5, .site-footer h6 {
+    color: var(--fjp-white);
+}
+
+/* Footer Widgets Custom Styling */
+.footer-widget-area {
+    padding-top: 60px;
+    padding-bottom: 30px;
+}
+
+/* Row 1: Logos & Certs (Horizontal Flex) */
+/* Asumiendo que el usuario pondrá widgets HTML aquí */
+.fjp-footer-logos {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center; /* O flex-start */
+    flex-wrap: wrap;
+}
+.fjp-footer-logos img {
+    max-height: 40px;
+    filter: grayscale(100%) brightness(200%); /* Logos blancos */
+    opacity: 0.6;
+    transition: all 0.3s;
+}
+.fjp-footer-logos img:hover {
+    filter: none;
+    opacity: 1;
+}
+
+/* --- Animaciones --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fjp-animate-fadein {
+    animation: fadeIn 0.8s ease forwards;
+}
